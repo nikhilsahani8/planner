@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Focus Planner</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body class="is-locked">
+    <section id="authGate" class="auth-gate" aria-labelledby="authHeading">
+      <form id="authForm" class="auth-card">
+        <p class="eyebrow">Private workspace</p>
+        <h2 id="authHeading">Enter passcode</h2>
+        <label>
+          <span>Passcode</span>
+          <input id="passcodeInput" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="primary-button" type="submit">Unlock</button>
+      </form>
+    </section>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Single-user workspace</p>
+          <h1>Focus Planner</h1>
+        </div>
+        <div class="stats-strip" aria-label="Focus summary">
+          <div>
+            <span id="totalMinutes">0</span>
+            <small>minutes</small>
+          </div>
+          <div>
+            <span id="completedTasks">0</span>
+            <small>done</small>
+          </div>
+          <div>
+            <span id="sessionCount">0</span>
+            <small>sessions</small>
+          </div>
+        </div>
+        <button id="lockButton" class="secondary-button lock-button" type="button">Lock</button>
+      </header>
+
+      <main class="workspace">
+        <section class="panel task-panel" aria-labelledby="tasksHeading">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Plan</p>
+            <h2 id="tasksHeading">Tasks</h2>
+          </div>
+          <button id="refreshButton" class="icon-button" type="button" aria-label="Refresh data" title="Refresh data">
+            &#8635;
+          </button>
+        </div>
+
+          <form id="taskForm" class="task-form">
+            <label>
+              <span>Task</span>
+              <input id="taskTitle" name="title" type="text" maxlength="120" placeholder="Write project brief" required>
+            </label>
+            <label>
+              <span>Notes</span>
+              <textarea id="taskNotes" name="notes" maxlength="1000" rows="3" placeholder="Optional details"></textarea>
+            </label>
+            <button class="primary-button" type="submit">Add task</button>
+          </form>
+
+          <div id="taskList" class="task-list" aria-live="polite"></div>
+        </section>
+
+        <section class="timer-column" aria-label="Focus timer and history">
+          <div class="panel timer-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Now</p>
+                <h2>Focus</h2>
+              </div>
+              <div class="timer-settings">
+                <label>
+                  <span>Focus</span>
+                  <input id="focusMinutes" type="number" min="1" max="240" step="1">
+                </label>
+                <label>
+                  <span>Break</span>
+                  <input id="breakMinutes" type="number" min="1" max="240" step="1">
+                </label>
+              </div>
+            </div>
+
+            <div class="active-task">
+              <span>Active task</span>
+              <strong id="activeTaskTitle">No task selected</strong>
+            </div>
+
+            <div id="timerDisplay" class="timer-display" role="timer" aria-live="polite">25:00</div>
+
+            <div class="timer-controls" aria-label="Timer controls">
+              <button id="startPauseButton" class="primary-button" type="button">Start</button>
+              <button id="resetButton" class="secondary-button" type="button">Reset</button>
+              <button id="completeSessionButton" class="secondary-button" type="button">Complete</button>
+            </div>
+          </div>
+
+          <div class="panel history-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Review</p>
+                <h2>Sessions</h2>
+              </div>
+            </div>
+            <div id="sessionHistory" class="session-history" aria-live="polite"></div>
+          </div>
+        </section>
+      </main>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
